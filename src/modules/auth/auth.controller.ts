@@ -43,10 +43,10 @@ export class AuthController {
     return {
       httpOnly: true,
       secure: isProd,
-      sameSite: isProd ? 'none' : 'lax',
+      sameSite: 'none' as const,
       maxAge: 24 * 60 * 60 * 1000,
       path: '/',
-    } as const;
+    };
   }
 
   private getClearCookieOptions() {
